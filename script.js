@@ -94,25 +94,54 @@ document.addEventListener('DOMContentLoaded', () => {
         lineCon.appendChild(negGrad);
     }
 
-    // --- Slide 3: Simple Scale ---
-    window.scaleBox = function(scale, label) {
-        const box = document.getElementById('box-scaled');
-        box.style.transform = `scale(${scale})`;
-        box.innerText = `${scale}x`;
-    };
+    // --- Slide 3: Efecto de Multiplicar (Nuevo Visual) ---
+    const multSlider = document.getElementById('mult-slider');
+    const multVal = document.getElementById('mult-val');
+    const multLine = document.getElementById('mult-line');
+    const multArrow = document.getElementById('mult-arrow');
+    const multText = document.getElementById('mult-text');
+
+    if (multSlider) {
+        multSlider.addEventListener('input', () => {
+            const val = parseFloat(multSlider.value);
+            multVal.innerText = val.toFixed(1) + 'x';
+            
+            const baseLength = 200; // 300 - 100
+            const newLength = baseLength * val;
+            const newX = 100 + newLength;
+
+            multLine.setAttribute('x2', newX);
+            // Points originally 510,100 480,80 480,120 -> Arrow head points right
+            const p1 = `${newX + 10},100`;
+            const p2 = `${newX - 20},80`;
+            const p3 = `${newX - 20},120`;
+            multArrow.setAttribute('points', `${p1} ${p2} ${p3}`);
+            
+            multText.setAttribute('x', newX + 30);
+            multText.innerText = val.toFixed(1) + 'x';
+            
+            // Pulse effect if 1.0
+            if (val === 1.0) {
+                gsap.fromTo(multLine, { strokeWidth: 20 }, { strokeWidth: 16, duration: 0.3 });
+            }
+        });
+    }
 
     // --- Slide 4: Interactive k Simulation ---
     const kSlider = document.getElementById('k-slider');
     const kVal = document.getElementById('k-val');
     const kLabel = document.getElementById('k-logic-label');
     const polyRes = document.getElementById('poly-res');
+    const dragCenter = document.getElementById('drag-center');
+    const dragCenterText = document.getElementById('drag-center-text');
     const rays = [
         document.getElementById('ray-1'),
         document.getElementById('ray-2'),
         document.getElementById('ray-3')
     ];
 
-    const originalPoints = [
+    let centerPos = { x: 0, y: 0 };
+    const fixedOriginPoints = [
         { x: -30, y: -30 },
         { x: 30, y: -30 },
         { x: 0, y: 30 }
@@ -123,7 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const k = parseFloat(kSlider.value);
         kVal.innerText = k.toFixed(1);
 
-        // Update Logic Text according to Slide 4 requirements
         let status = "";
         if (k > 1) status = "Directo más grande";
         else if (k > 0 && k <= 1) status = "Directo más pequeño";
@@ -132,10 +160,9 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (k < -1) status = "Inverso más grande";
         kLabel.innerText = status;
 
-        // Visual Geometry update
-        const transformedPoints = originalPoints.map(p => ({
-            x: p.x * k,
-            y: p.y * k
+        const transformedPoints = fixedOriginPoints.map(p => ({
+            x: centerPos.x + (p.x - centerPos.x) * k,
+            y: centerPos.y + (p.y - centerPos.y) * k
         }));
 
         const pointsStr = transformedPoints.map(p => `${p.x},${p.y}`).join(" ");
@@ -143,16 +170,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Update Projection Rays
         transformedPoints.forEach((p, i) => {
+            rays[i].setAttribute('x1', centerPos.x);
+            rays[i].setAttribute('y1', centerPos.y);
             rays[i].setAttribute('x2', p.x);
             rays[i].setAttribute('y2', p.y);
-            // Optional: ray thickness or color based on k
             rays[i].style.opacity = Math.abs(k) < 0.1 ? 0 : 0.5;
         });
 
-        // Animation logic for poly-res (Pulse on crossing scale thresholds)
         if (Math.abs(k) === 1 || Math.abs(k) === 0) {
-            gsap.fromTo(polyRes, { strokeWidth: 5 }, { strokeWidth: 3, duration: 0.3 });
+            gsap.fromTo(polyRes, { strokeWidth: 5 }, { strokeWidth: 2, duration: 0.3 });
         }
+    }
+
+    if (kSlider) kSlider.addEventListener('input', updateK);
+
+    // Draggable Center logic
+    if (dragCenter) {
+        let isDragging = false;
+        const svg = dragCenter.closest('svg');
+
+        dragCenter.addEventListener('mousedown', () => { isDragging = true; dragCenter.style.cursor = 'grabbing'; });
+        window.addEventListener('mouseup', () => { isDragging = false; dragCenter.style.cursor = 'grab'; });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging || !svg) return;
+            const pt = svg.createSVGPoint();
+            pt.x = e.clientX;
+            pt.y = e.clientY;
+            const cursorPt = pt.matrixTransform(svg.getScreenCTM().inverse());
+            
+            centerPos.x = cursorPt.x;
+            centerPos.y = cursorPt.y;
+            
+            dragCenter.setAttribute('cx', centerPos.x);
+            dragCenter.setAttribute('cy', centerPos.y);
+            if (dragCenterText) {
+                dragCenterText.setAttribute('x', centerPos.x - 15);
+                dragCenterText.setAttribute('y', centerPos.y - 15);
+            }
+            updateK();
+        });
     }
 
     if (kSlider) kSlider.addEventListener('input', updateK);

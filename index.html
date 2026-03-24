@@ -35,65 +35,111 @@
             </div>
 
             <!-- Diapositiva 1: Portada -->
-            <section class="slide active hero-slide">
-                <div class="hero-overlay">
-                    <img src="hero.png" alt="Hero Background" class="hero-image" />
-                    <div class="hero-text-container">
-                        <h2 style="font-size: 2rem; color: var(--accent-blue); margin-bottom: 0;">OA 8 - 1º Medio</h2>
-                        <h1 style="color:white; margin: 0 0 1.5rem 0;">La Homotecia</h1>
-                        <p style="font-size: 1.5rem; max-width: 900px; color: rgba(255,255,255,0.85); line-height: 1.4;">
-                            Comprender el concepto de homotecia relacionándola con la perspectiva y la proporción, aplicando sus propiedades geométricas para construir figuras semejantes.
-                        </p>
-                    </div>
+            <!-- Diapositiva 1: Portada -->
+            <section class="slide active hero-slide" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem;">
+                <div class="hero-text-container" style="width: 100%;">
+                    <h2 style="font-size: 5rem; color: var(--accent-blue); margin-bottom: 0.5rem; font-weight: 800; letter-spacing: -2px;">OA 8 - 1º Medio</h2>
+                    <h1 style="font-size: 8rem; color: var(--text-color); margin: 0; font-weight: 900; letter-spacing: -3px; line-height: 1;">La Homotecia</h1>
                 </div>
             </section>
 
             <!-- Diapositiva 2: Conocimientos Previos (Los Enteros) -->
             <section class="slide">
-                <div class="content-grid">
-                    <div class="text-content">
-                        <h2 class="slide-subtitle">Conocimientos Previos</h2>
-                        <h1 class="slide-title">La Recta Numérica</h1>
-                        <p class="slide-description">
-                            Para entender la homotecia, primero recordamos cómo se comportan los números en una recta horizontal centrada en el cero.
-                        </p>
+                <div class="content-grid single-col" style="display: flex; flex-direction: column; height: 100%;">
+                    <div class="text-content" style="text-align: center; flex: 0 0 auto;">
+                        <h2 class="slide-subtitle" style="font-size: 2rem;">Conocimientos Previos</h2>
+                        <h1 class="slide-title" style="font-size: 4rem;">La Recta Numérica</h1>
                     </div>
-                    <div class="visual-container full-width-visual" style="margin-top: 2rem;">
-                        <div class="step-container horizontal-steps" style="margin-bottom: 3rem;">
-                            <div class="step-card">
-                                <div class="step-icon">0</div>
-                                <div><b>Punto de Origen:</b> El cero es nuestra referencia central.</div>
-                            </div>
-                            <div class="step-card" style="border-left-color: var(--success); border-left-width: 6px;">
-                                <div class="step-icon"><i class="ph ph-plus"></i></div>
-                                <div><b style="color:var(--success)">Parte Positiva:</b> Todo lo que está a la derecha del cero.</div>
-                            </div>
-                            <div class="step-card" style="border-left-color: var(--danger); border-left-width: 6px;">
-                                <div class="step-icon"><i class="ph ph-minus"></i></div>
-                                <div><b style="color:var(--danger)">Parte Negativa:</b> Todo lo que está a la izquierda del cero.</div>
-                            </div>
+                    
+                    <div class="step-container horizontal-steps" style="margin-top: 2rem; display: flex; justify-content: space-between; gap: 2rem;">
+                        <div class="step-card" style="border-left-color: var(--danger); border-left-width: 8px; flex: 1; text-align: center;">
+                            <div style="font-size: 2rem;"><b style="color:var(--danger)">Parte Negativa</b></div>
                         </div>
-                        <div id="number-line-integers" class="number-line" style="margin-top: 2rem;">
-                            <!-- JS will generate line components -->
+                        <div class="step-card" style="border-left-color: var(--text-color); border-left-width: 8px; flex: 1; text-align: center;">
+                            <div style="font-size: 2rem;"><b>El Cero (0)</b></div>
                         </div>
+                        <div class="step-card" style="border-left-color: var(--accent-blue); border-left-width: 8px; flex: 1; text-align: center;">
+                            <div style="font-size: 2rem;"><b style="color:var(--accent-blue)">Parte Positiva</b></div>
+                        </div>
+                    </div>
+                    
+                    <div class="visual-container full-width-visual" style="flex: 1; margin-top: 4rem; position: relative;">
+                        <!-- Custom Large SVG Number Line -->
+                        <svg viewBox="0 0 1000 200" width="100%" height="100%" style="overflow: visible;">
+                            <!-- Main Axis -->
+                            <line x1="50" y1="100" x2="950" y2="100" stroke="var(--text-color)" stroke-width="6" />
+                            
+                            <!-- Negative Arrow -->
+                            <polygon points="50,100 70,85 70,115" fill="var(--danger)" />
+                            
+                            <!-- Positive Arrow -->
+                            <polygon points="950,100 930,85 930,115" fill="var(--accent-blue)" />
+                            <text x="960" y="110" font-size="32" font-weight="bold" fill="var(--accent-blue)">+∞</text>
+
+                            <!-- Negative Part (Red) -->
+                            <line x1="50" y1="100" x2="500" y2="100" stroke="var(--danger)" stroke-width="8" />
+                            
+                            <!-- Positive Part (Blue) -->
+                            <line x1="500" y1="100" x2="950" y2="100" stroke="var(--accent-blue)" stroke-width="8" />
+
+                            <!-- Ticks and Labels -->
+                            <!-- Zero -->
+                            <circle cx="500" cy="100" r="10" fill="var(--text-color)" />
+                            <text x="500" y="160" font-size="40" font-weight="bold" fill="var(--text-color)" text-anchor="middle">0</text>
+
+                            <!-- Positive Numbers (Blue) -->
+                            <g fill="var(--accent-blue)" text-anchor="middle" font-size="36" font-weight="bold">
+                                <circle cx="580" cy="100" r="6" /> <text x="580" y="160">1</text>
+                                <circle cx="660" cy="100" r="6" /> <text x="660" y="160">2</text>
+                                <circle cx="740" cy="100" r="6" /> <text x="740" y="160">3</text>
+                                <circle cx="820" cy="100" r="6" /> <text x="820" y="160">4</text>
+                                <circle cx="900" cy="100" r="6" /> <text x="900" y="160">5</text>
+                            </g>
+
+                            <!-- Negative Numbers (Red) -->
+                            <g fill="var(--danger)" text-anchor="middle" font-size="36" font-weight="bold">
+                                <circle cx="420" cy="100" r="6" /> <text x="420" y="160">-1</text>
+                                <circle cx="340" cy="100" r="6" /> <text x="340" y="160">-2</text>
+                                <circle cx="260" cy="100" r="6" /> <text x="260" y="160">-3</text>
+                                <circle cx="180" cy="100" r="6" /> <text x="180" y="160">-4</text>
+                                <circle cx="100" cy="100" r="6" /> <text x="100" y="160">-5</text>
+                            </g>
+                        </svg>
                     </div>
                 </div>
             </section>
 
             <!-- Diapositiva 3: Conocimientos Previos (La Multiplicación) -->
             <section class="slide">
-                <div class="content-grid">
-                    <div class="text-content">
-                        <h2 class="slide-subtitle">Conocimientos Previos</h2>
-                        <h1 class="slide-title">El Efecto de Multiplicar</h1>
-                        <p class="slide-description">
-                           En homotecia, el punto clave no es el cero, sino el <b>Uno (1)</b>. ¿Qué pasa cuando multiplicamos una figura por un número?
+                <div class="content-grid single-col" style="display: flex; flex-direction: column; height: 100%;">
+                    <div class="text-content" style="text-align: center; flex: 0 0 auto;">
+                        <h2 class="slide-subtitle" style="font-size: 2rem;">Conocimientos Previos</h2>
+                        <h1 class="slide-title" style="font-size: 4rem;">El Efecto de Multiplicar</h1>
+                        <p class="slide-description" style="max-width: 900px; margin: 0 auto; font-size: 1.5rem;">
+                           En homotecia, la referencia para ampliar o reducir no es el cero, sino el <b>Uno (1)</b>. ¿Qué pasa cuando multiplicamos una longitud por un número mayor o menor a 1?
                         </p>
                     </div>
-                    <div class="visual-container full-width-visual" style="margin-top: 2rem;">
-                        <div id="number-line-multiply" class="number-line multiply-line" style="margin-bottom: 4rem;">
-                            <!-- JS will generate line components -->
+                    <div class="visual-container full-width-visual" style="flex: 1; margin-top: 2rem; position: relative; text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">
+                            Multiplicador: <span id="mult-val" style="color:var(--accent-blue)">2.0x</span>
                         </div>
+                        <input type="range" id="mult-slider" min="0.5" max="4" step="0.5" value="2" class="custom-slider" style="width: 50%; margin: 0 auto 2rem auto; display: block;">
+                        
+                        <svg viewBox="0 0 1000 300" width="100%" height="100%" style="overflow: visible;">
+                            <line x1="100" y1="150" x2="900" y2="150" stroke="var(--text-muted)" stroke-width="4" stroke-dasharray="10" />
+                            <circle cx="100" cy="150" r="8" fill="var(--text-color)" />
+                            <text x="100" y="190" font-size="28" font-weight="bold" fill="var(--text-color)" text-anchor="middle">0</text>
+                            
+                            <!-- Base 1 Unit -->
+                            <line x1="100" y1="150" x2="300" y2="150" stroke="var(--text-color)" stroke-width="12" />
+                            <circle cx="300" cy="150" r="10" fill="var(--text-color)" />
+                            <text x="300" y="190" font-size="28" font-weight="bold" fill="var(--text-color)" text-anchor="middle">1 (Escala Original)</text>
+
+                            <!-- Multiplied Effect -->
+                            <line id="mult-line" x1="100" y1="100" x2="500" y2="100" stroke="var(--accent-blue)" stroke-width="16" stroke-linecap="round" />
+                            <polygon id="mult-arrow" points="510,100 480,80 480,120" fill="var(--accent-blue)" />
+                            <text id="mult-text" x="530" y="110" font-size="36" font-weight="bold" fill="var(--accent-blue)">2.0x</text>
+                        </svg>
                     </div>
                 </div>
             </section>
@@ -137,18 +183,20 @@
                             <svg viewBox="-150 -150 300 300" width="100%" height="300" style="background:var(--panel-bg); border-radius:12px; border:1px solid var(--border-color); margin-top:1rem;">
                                 <!-- Center O -->
                                 <circle cx="0" cy="0" r="4" fill="#ef4444" />
-                                <text x="-10" y="-10" fill="#ef4444" font-weight="bold">O</text>
+                                <text x="-15" y="-15" fill="#ef4444" font-size="24" font-weight="bold" id="drag-center-text" style="pointer-events:none;">O</text>
                                 
                                 <!-- Projection Rays -->
-                                <line id="ray-1" x1="0" y1="0" x2="-30" y2="-30" stroke="var(--text-muted)" stroke-dasharray="4" />
-                                <line id="ray-2" x1="0" y1="0" x2="30" y2="-30" stroke="var(--text-muted)" stroke-dasharray="4" />
-                                <line id="ray-3" x1="0" y1="0" x2="0" y2="30" stroke="var(--text-muted)" stroke-dasharray="4" />
+                                <line id="ray-1" x1="0" y1="0" x2="-30" y2="-30" stroke="var(--text-muted)" stroke-dasharray="4" style="pointer-events:none;" />
+                                <line id="ray-2" x1="0" y1="0" x2="30" y2="-30" stroke="var(--text-muted)" stroke-dasharray="4" style="pointer-events:none;" />
+                                <line id="ray-3" x1="0" y1="0" x2="0" y2="30" stroke="var(--text-muted)" stroke-dasharray="4" style="pointer-events:none;" />
 
                                 <!-- Original Polygon -->
-                                <polygon points="-30,-30 30,-30 0,30" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="2" />
+                                <polygon points="-30,-30 30,-30 0,30" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="2" style="pointer-events:none;" />
                                 
                                 <!-- Result Polygon -->
-                                <polygon id="poly-res" points="-30,-30 30,-30 0,30" fill="var(--accent-blue)" fill-opacity="0.5" stroke="var(--accent-blue)" stroke-width="2" />
+                                <polygon id="poly-res" points="-30,-30 30,-30 0,30" fill="var(--accent-blue)" fill-opacity="0.5" stroke="var(--accent-blue)" stroke-width="2" style="pointer-events:none;" />
+                                
+                                <circle id="drag-center" cx="0" cy="0" r="15" fill="#ef4444" style="cursor: grab;" />
                             </svg>
                         </div>
                     </div>
@@ -178,27 +226,27 @@
                     <div class="visual-container" style="justify-content: center; align-items: center; overflow: visible;">
                         <svg viewBox="-50 -50 300 300" width="100%" height="100%">
                             <!-- Center O -->
-                            <circle cx="0" cy="0" r="4" fill="#ef4444" />
-                            <text x="-15" y="-10" fill="#ef4444" font-weight="bold">O</text>
+                            <circle cx="0" cy="0" r="6" fill="#ef4444" />
+                            <text x="-25" y="-15" fill="#ef4444" font-weight="bold" font-size="24">O</text>
 
                             <!-- Original Triangle -->
-                            <polygon points="40,20 100,50 60,100" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="2" />
-                            <text x="60" y="50" fill="gray" font-size="12">Figura Original</text>
-                            <circle cx="40" cy="20" r="3" fill="gray" />
-                            <circle cx="100" cy="50" r="3" fill="gray" />
-                            <circle cx="60" cy="100" r="3" fill="gray" />
+                            <polygon points="40,20 100,50 60,100" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="3" />
+                            <text x="35" y="10" fill="var(--text-color)" font-size="18" font-weight="bold">Figura Original</text>
+                            <circle cx="40" cy="20" r="4" fill="gray" />
+                            <circle cx="100" cy="50" r="4" fill="gray" />
+                            <circle cx="60" cy="100" r="4" fill="gray" />
 
                             <!-- Scaled Triangle (k=2) -->
-                            <polygon points="80,40 200,100 120,200" fill="var(--accent-blue)" fill-opacity="0.2" stroke="var(--accent-blue)" stroke-width="2" />
-                            <text x="140" y="130" fill="var(--accent-blue)" font-size="14" font-weight="bold">Figura Semejante</text>
-                            <circle cx="80" cy="40" r="3" fill="var(--accent-blue)" />
-                            <circle cx="200" cy="100" r="3" fill="var(--accent-blue)" />
-                            <circle cx="120" cy="200" r="3" fill="var(--accent-blue)" />
+                            <polygon points="80,40 200,100 120,200" fill="var(--accent-blue)" fill-opacity="0.2" stroke="var(--accent-blue)" stroke-width="3" />
+                            <text x="140" y="130" fill="var(--accent-blue)" font-size="24" font-weight="bold">Figura Semejante</text>
+                            <circle cx="80" cy="40" r="5" fill="var(--accent-blue)" />
+                            <circle cx="200" cy="100" r="5" fill="var(--accent-blue)" />
+                            <circle cx="120" cy="200" r="5" fill="var(--accent-blue)" />
 
                             <!-- Rays -->
-                            <line x1="0" y1="0" x2="80" y2="40" stroke="var(--text-muted)" stroke-dasharray="4" />
-                            <line x1="0" y1="0" x2="200" y2="100" stroke="var(--text-muted)" stroke-dasharray="4" />
-                            <line x1="0" y1="0" x2="120" y2="200" stroke="var(--text-muted)" stroke-dasharray="4" />
+                            <line x1="0" y1="0" x2="80" y2="40" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6" />
+                            <line x1="0" y1="0" x2="200" y2="100" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6" />
+                            <line x1="0" y1="0" x2="120" y2="200" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6" />
                         </svg>
                     </div>
                 </div>
@@ -228,19 +276,19 @@
                             
                             <!-- Groups for animations -->
                             <g id="anim-layer-original" style="opacity: 0;">
-                                <polygon id="anim-poly-org" points="20,-20 60,-20 40,30" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="2" />
+                                <polygon id="anim-poly-org" points="40,-40 120,-40 80,60" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="3" />
                             </g>
                             <g id="anim-layer-center" style="opacity: 0;">
-                                <circle cx="0" cy="0" r="5" fill="#ef4444" />
-                                <text x="-15" y="-10" fill="#ef4444" font-weight="bold">O</text>
+                                <circle cx="0" cy="0" r="8" fill="#ef4444" />
+                                <text x="-25" y="-15" fill="#ef4444" font-weight="bold" font-size="24">O</text>
                             </g>
                             <g id="anim-layer-rays" style="opacity: 0;">
-                                <line id="anim-ray-1" x1="0" y1="0" x2="20" y2="-20" stroke="var(--text-muted)" stroke-dasharray="4" />
-                                <line id="anim-ray-2" x1="0" y1="0" x2="60" y2="-20" stroke="var(--text-muted)" stroke-dasharray="4" />
-                                <line id="anim-ray-3" x1="0" y1="0" x2="40" y2="30" stroke="var(--text-muted)" stroke-dasharray="4" />
+                                <line id="anim-ray-1" x1="0" y1="0" x2="40" y2="-40" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6" />
+                                <line id="anim-ray-2" x1="0" y1="0" x2="120" y2="-40" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6" />
+                                <line id="anim-ray-3" x1="0" y1="0" x2="80" y2="60" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6" />
                             </g>
                             <g id="anim-layer-result" style="opacity: 0;">
-                                <polygon id="anim-poly-res" points="20,-20 60,-20 40,30" fill="var(--accent-blue)" fill-opacity="0.5" stroke="var(--accent-blue)" stroke-width="2" />
+                                <polygon id="anim-poly-res" points="40,-40 120,-40 80,60" fill="var(--accent-blue)" fill-opacity="0.5" stroke="var(--accent-blue)" stroke-width="3" />
                             </g>
                         </svg>
                         <div id="anim-k-display" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--panel-bg); padding: 10px 20px; border-radius: 20px; font-weight: bold; opacity: 0; border: 1px solid var(--border-color);">k = <span id="anim-k-val">1.0</span></div>
