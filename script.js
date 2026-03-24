@@ -101,28 +101,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const multArrow = document.getElementById('mult-arrow');
     const multText = document.getElementById('mult-text');
 
+    const multPoly = document.getElementById('mult-poly');
+
     if (multSlider) {
         multSlider.addEventListener('input', () => {
             const val = parseFloat(multSlider.value);
-            multVal.innerText = val.toFixed(1) + 'x';
+            if(multVal) multVal.innerText = val.toFixed(1) + 'x';
             
-            const baseLength = 200; // 300 - 100
+            const baseLength = 100; // 150 - 50
             const newLength = baseLength * val;
-            const newX = 100 + newLength;
+            const newX = 50 + newLength;
 
-            multLine.setAttribute('x2', newX);
-            // Points originally 510,100 480,80 480,120 -> Arrow head points right
+            if(multLine) multLine.setAttribute('x2', newX);
             const p1 = `${newX + 10},100`;
             const p2 = `${newX - 20},80`;
             const p3 = `${newX - 20},120`;
-            multArrow.setAttribute('points', `${p1} ${p2} ${p3}`);
+            if(multArrow) multArrow.setAttribute('points', `${p1} ${p2} ${p3}`);
             
-            multText.setAttribute('x', newX + 30);
-            multText.innerText = val.toFixed(1) + 'x';
+            if(multText) {
+                multText.setAttribute('x', newX + 30);
+                multText.innerText = val.toFixed(1) + 'x';
+            }
+
+            if (multPoly) {
+                const sBase = 25;
+                const sNew = sBase * val;
+                multPoly.setAttribute('points', `-${sNew},-${sNew} ${sNew},-${sNew} 0,${sNew}`);
+            }
             
             // Pulse effect if 1.0
             if (val === 1.0) {
-                gsap.fromTo(multLine, { strokeWidth: 20 }, { strokeWidth: 16, duration: 0.3 });
+                if(multLine) gsap.fromTo(multLine, { strokeWidth: 20 }, { strokeWidth: 16, duration: 0.3 });
+                if(multPoly) gsap.fromTo(multPoly, { strokeWidth: 5 }, { strokeWidth: 3, duration: 0.3 });
             }
         });
     }
@@ -228,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const animKDisplay = document.getElementById('anim-k-display');
     const animKVal = document.getElementById('anim-k-val');
 
-    const basePointsAnim = [{x: 20, y: -20}, {x: 60, y: -20}, {x: 40, y: 30}];
+    const basePointsAnim = [{x: 40, y: -40}, {x: 120, y: -40}, {x: 80, y: 60}];
 
     function updateAnimK(k) {
         animKVal.innerText = k.toFixed(1);
