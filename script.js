@@ -157,5 +157,90 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (kSlider) kSlider.addEventListener('input', updateK);
 
+    // --- Slide 6: Interactive Construction ---
+    const buildBtns = document.querySelectorAll('.build-step-btn');
+    const layerOrg = document.getElementById('anim-layer-original');
+    const layerCenter = document.getElementById('anim-layer-center');
+    const layerRays = document.getElementById('anim-layer-rays');
+    const layerRes = document.getElementById('anim-layer-result');
+    const polyResAnim = document.getElementById('anim-poly-res');
+    const animRays = [
+        document.getElementById('anim-ray-1'),
+        document.getElementById('anim-ray-2'),
+        document.getElementById('anim-ray-3')
+    ];
+    const animKDisplay = document.getElementById('anim-k-display');
+    const animKVal = document.getElementById('anim-k-val');
+
+    const basePointsAnim = [{x: 20, y: -20}, {x: 60, y: -20}, {x: 40, y: 30}];
+
+    function updateAnimK(k) {
+        animKVal.innerText = k.toFixed(1);
+        const transformed = basePointsAnim.map(p => ({ x: p.x * k, y: p.y * k }));
+        
+        gsap.to(polyResAnim, {
+            attr: { points: transformed.map(p => `${p.x},${p.y}`).join(' ') },
+            duration: 1.5,
+            ease: "power2.out"
+        });
+
+        // Extend rays to precisely hit the new points, or go further a bit
+        animRays.forEach((ray, i) => {
+            // Calculate a point slightly past the transformed point for the ray to overshoot a bit
+            // or just exactly at the point. Let's do exactly at the transformed point + original distance for flair
+            // Actually, just exactly matching the transformed point is accurate enough.
+            gsap.to(ray, {
+                attr: { x2: transformed[i].x, y2: transformed[i].y },
+                duration: 1.5,
+                ease: "power2.out"
+            });
+        });
+    }
+
+    buildBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const step = parseInt(btn.getAttribute('data-step'));
+            
+            // Visual feedback on buttons
+            buildBtns.forEach(b => {
+                b.style.background = 'var(--panel-bg)';
+                b.style.color = 'var(--text-color)';
+            });
+            btn.style.background = 'var(--accent-blue)';
+            btn.style.color = 'white';
+
+            if (step >= 1) gsap.to(layerOrg, { opacity: 1, duration: 0.5 });
+            else gsap.to(layerOrg, { opacity: 0, duration: 0.5 });
+            
+            if (step >= 2) gsap.to(layerCenter, { opacity: 1, duration: 0.5 });
+            else gsap.to(layerCenter, { opacity: 0, duration: 0.5 });
+
+            if (step >= 3) {
+                gsap.to(layerRays, { opacity: 1, duration: 0.5 });
+                if (step === 3) {
+                    gsap.to(layerRes, { opacity: 0, duration: 0.5 });
+                    gsap.to(animKDisplay, { opacity: 0, y: 10, duration: 0.5 });
+                    updateAnimK(1); // Reset to 1 initially
+                }
+            } else {
+                gsap.to(layerRays, { opacity: 0, duration: 0.5 });
+                gsap.to(layerRes, { opacity: 0, duration: 0.5 });
+                gsap.to(animKDisplay, { opacity: 0, duration: 0.5 });
+            }
+
+            if (step === 4) {
+                gsap.to(layerRes, { opacity: 1, duration: 0.5, delay: 0.2 });
+                gsap.to(animKDisplay, { opacity: 1, y: 0, duration: 0.5 });
+                updateAnimK(2);
+            }
+
+            if (step === 5) {
+                gsap.to(layerRes, { opacity: 1, duration: 0.5, delay: 0.2 });
+                gsap.to(animKDisplay, { opacity: 1, y: 0, duration: 0.5 });
+                updateAnimK(-1.5);
+            }
+        });
+    });
+
     updatePresentation(); // Initialize
 });

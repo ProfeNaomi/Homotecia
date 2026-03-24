@@ -35,9 +35,10 @@
             </div>
 
             <!-- Diapositiva 1: Portada -->
-            <section class="slide active hero-slide" style="background-image: url('hero.png');">
+            <section class="slide active hero-slide">
                 <div class="hero-overlay">
-                    <div style="background: rgba(0, 0, 0, 0.6); padding: 4rem; border-radius: 40px; backdrop-filter: blur(10px);">
+                    <img src="hero.png" alt="Hero Background" class="hero-image" />
+                    <div class="hero-text-container">
                         <h2 style="font-size: 2rem; color: var(--accent-blue); margin-bottom: 0;">OA 8 - 1º Medio</h2>
                         <h1 style="color:white; margin: 0 0 1.5rem 0;">La Homotecia</h1>
                         <p style="font-size: 1.5rem; max-width: 900px; color: rgba(255,255,255,0.85); line-height: 1.4;">
@@ -56,7 +57,9 @@
                         <p class="slide-description">
                             Para entender la homotecia, primero recordamos cómo se comportan los números en una recta horizontal centrada en el cero.
                         </p>
-                        <div class="step-container">
+                    </div>
+                    <div class="visual-container full-width-visual" style="margin-top: 2rem;">
+                        <div class="step-container horizontal-steps" style="margin-bottom: 3rem;">
                             <div class="step-card">
                                 <div class="step-icon">0</div>
                                 <div><b>Punto de Origen:</b> El cero es nuestra referencia central.</div>
@@ -70,13 +73,8 @@
                                 <div><b style="color:var(--danger)">Parte Negativa:</b> Todo lo que está a la izquierda del cero.</div>
                             </div>
                         </div>
-                    </div>
-                    <div class="visual-container">
-                        <div id="number-line-integers" class="number-line">
+                        <div id="number-line-integers" class="number-line" style="margin-top: 2rem;">
                             <!-- JS will generate line components -->
-                        </div>
-                        <div style="text-align: center; margin-top: 5rem; font-style: italic; color: var(--text-muted);">
-                           El signo indica la dirección respecto al origen.
                         </div>
                     </div>
                 </div>
@@ -91,25 +89,10 @@
                         <p class="slide-description">
                            En homotecia, el punto clave no es el cero, sino el <b>Uno (1)</b>. ¿Qué pasa cuando multiplicamos una figura por un número?
                         </p>
-                        <div class="step-container">
-                            <div class="step-card">
-                                <div class="step-icon">>1</div>
-                                <div><b>k > 1:</b> Elevamos la escala. La figura se hace <b>MÁS GRANDE</b>.</div>
-                            </div>
-                            <div class="step-card">
-                                <div class="step-icon"><1</div>
-                                <div><b>k < 1:</b> Reducimos la escala. La figura se hace <b>MÁS PEQUEÑA</b>.</div>
-                            </div>
-                        </div>
                     </div>
-                    <div class="visual-container" style="justify-content: center; align-items: center;">
-                        <div class="comparison-visual" style="display: flex; flex-direction: column; align-items: center; gap: 3rem;">
-                            <div id="box-1" style="width: 60px; height: 60px; background: var(--text-muted); border-radius: 12px; opacity: 0.4;"></div>
-                            <div id="box-scaled" style="width: 120px; height: 120px; background: var(--accent-blue); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; transform: scale(1.5);">1.5x</div>
-                            <div style="display: flex; gap: 2rem;">
-                                <button class="nav-button" onclick="scaleBox(2, 'Grande')">k=2.0</button>
-                                <button class="nav-button" onclick="scaleBox(0.5, 'Pequeño')">k=0.5</button>
-                            </div>
+                    <div class="visual-container full-width-visual" style="margin-top: 2rem;">
+                        <div id="number-line-multiply" class="number-line multiply-line" style="margin-bottom: 4rem;">
+                            <!-- JS will generate line components -->
                         </div>
                     </div>
                 </div>
@@ -117,54 +100,56 @@
 
             <!-- Diapositiva 4: La Recta de la Razón de Homotecia -->
             <section class="slide">
-                <div class="content-grid">
-                    <div class="text-content">
+                <div class="content-grid single-col">
+                    <div class="text-content" style="text-align: center;">
                         <h2 class="slide-subtitle">El Núcleo de la Clase</h2>
-                        <h1 class="slide-title">La Razón k</h1>
-                        <p class="slide-description">
-                           Explora cómo cambia la figura según el valor de la razón de homotecia $k$. Interactúa con el control para ver el cambio visual.
+                        <h1 class="slide-title">La Recta de la Razón k</h1>
+                        <p class="slide-description" style="max-width: 800px; margin: 0 auto 2rem auto;">
+                           Explora cómo cambia la figura según el valor de la razón de homotecia $k$.
                         </p>
-                        <div id="k-status-box" class="status-badge">
-                            <span class="label">Comportamiento Actual</span>
-                            <span id="k-logic-label" class="value">Directo más grande</span>
-                        </div>
-                        <div style="margin-top: 2rem; font-size: 0.95rem; color: var(--text-muted);">
-                           Observa qué ocurre cuando $k$ cruza el cero (0).
-                        </div>
                     </div>
-                    <div class="visual-container">
-                        <div class="ratio-tool">
-                            <svg class="svg-viewport" id="dilation-svg" viewBox="-200 -200 400 400">
-                                <defs>
-                                    <marker id="arrowhead" markerWidth="6" markerHeight="4" refX="0" refY="2" orient="auto">
-                                        <polygon points="0 0, 6 2, 0 4" fill="var(--text-muted)" />
-                                    </marker>
-                                </defs>
-                                <!-- Grid -->
-                                <g id="svg-grid"></g>
-                                <!-- Origin O -->
-                                <circle cx="0" cy="0" r="6" fill="#ef4444" />
-                                <text x="12" y="12" fill="#ef4444" font-weight="900">O</text>
-                                
-                                <!-- Original Triangle -->
-                                <polygon id="poly-org" points="-30,-30 30,-30 0,30" fill="gray" fill-opacity="0.2" stroke="gray" stroke-width="1" />
-                                <!-- Transformated Triangle -->
-                                <polygon id="poly-res" points="-30,-30 30,-30 0,30" fill="var(--accent-blue)" fill-opacity="0.5" stroke="var(--accent-blue)" stroke-width="3" />
+                    <div class="visual-container wide-visual">
+                        <div class="interval-container">
+                            <div class="interval inv-grande">
+                                <span class="interval-title">Inverso más grande</span>
+                                <span class="interval-range">k < -1</span>
+                            </div>
+                            <div class="interval inv-pequeno">
+                                <span class="interval-title">Inverso más pequeño</span>
+                                <span class="interval-range">-1 < k < 0</span>
+                            </div>
+                            <div class="interval dir-pequeno">
+                                <span class="interval-title">Directo más pequeño</span>
+                                <span class="interval-range">0 < k < 1</span>
+                            </div>
+                            <div class="interval dir-grande">
+                                <span class="interval-title">Directo más grande</span>
+                                <span class="interval-range">k > 1</span>
+                            </div>
+                        </div>
+                        <div class="interactive-k-container" style="text-align: center; margin-top: 1rem;">
+                            <label for="k-slider" style="font-size: 1.2rem; font-weight: bold;">
+                                Razón de Homotecia (k): <span id="k-val" style="color:var(--accent-blue);">1.0</span> <br>
+                                <small id="k-logic-label" style="opacity: 0.8;">Directo más pequeño</small>
+                            </label>
+                            <input type="range" id="k-slider" min="-3" max="3" step="0.1" value="1" style="width: 80%; margin: 1rem auto; display: block;" class="custom-slider">
+                            
+                            <svg viewBox="-150 -150 300 300" width="100%" height="300" style="background:var(--panel-bg); border-radius:12px; border:1px solid var(--border-color); margin-top:1rem;">
+                                <!-- Center O -->
+                                <circle cx="0" cy="0" r="4" fill="#ef4444" />
+                                <text x="-10" y="-10" fill="#ef4444" font-weight="bold">O</text>
                                 
                                 <!-- Projection Rays -->
                                 <line id="ray-1" x1="0" y1="0" x2="-30" y2="-30" stroke="var(--text-muted)" stroke-dasharray="4" />
                                 <line id="ray-2" x1="0" y1="0" x2="30" y2="-30" stroke="var(--text-muted)" stroke-dasharray="4" />
                                 <line id="ray-3" x1="0" y1="0" x2="0" y2="30" stroke="var(--text-muted)" stroke-dasharray="4" />
+
+                                <!-- Original Polygon -->
+                                <polygon points="-30,-30 30,-30 0,30" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="2" />
+                                
+                                <!-- Result Polygon -->
+                                <polygon id="poly-res" points="-30,-30 30,-30 0,30" fill="var(--accent-blue)" fill-opacity="0.5" stroke="var(--accent-blue)" stroke-width="2" />
                             </svg>
-                            
-                            <div class="control-panel">
-                                <input type="range" id="k-slider" class="custom-range" min="-3" max="3" step="0.1" value="1.5">
-                                <div class="ratio-display">
-                                    <span style="font-weight: 600; color: var(--text-muted);">Inversa (-k)</span>
-                                    <div class="k-pill">k = <span id="k-val">1.5</span></div>
-                                    <span style="font-weight: 600; color: var(--text-muted);">Directa (+k)</span>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -174,8 +159,8 @@
             <section class="slide">
                 <div class="content-grid">
                     <div class="text-content">
-                        <h2 class="slide-subtitle">Definición</h2>
-                        <h1 class="slide-title">¿Qué es?</h1>
+                        <h2 class="slide-subtitle">Definición Formal</h2>
+                        <h1 class="slide-title">Transformación Geométrica</h1>
                         <p class="slide-description">
                            Es una transformación plana que construye una nueva figura <b>semejante</b> a la original.
                         </p>
@@ -191,48 +176,74 @@
                         </div>
                     </div>
                     <div class="visual-container" style="justify-content: center; align-items: center; overflow: visible;">
-                         <img src="https://cdn-icons-png.flaticon.com/512/3661/3661444.png" style="width: 180px; filter: drop-shadow(0 0 20px var(--accent-blue));" alt="Geometry">
-                         <div style="margin-top: 2rem; font-size: 1.5rem; font-weight: 700; color: var(--accent-blue);">
-                            Figura Imagen ≈ Figura Real
-                         </div>
+                        <svg viewBox="-50 -50 300 300" width="100%" height="100%">
+                            <!-- Center O -->
+                            <circle cx="0" cy="0" r="4" fill="#ef4444" />
+                            <text x="-15" y="-10" fill="#ef4444" font-weight="bold">O</text>
+
+                            <!-- Original Triangle -->
+                            <polygon points="40,20 100,50 60,100" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="2" />
+                            <text x="60" y="50" fill="gray" font-size="12">Figura Original</text>
+                            <circle cx="40" cy="20" r="3" fill="gray" />
+                            <circle cx="100" cy="50" r="3" fill="gray" />
+                            <circle cx="60" cy="100" r="3" fill="gray" />
+
+                            <!-- Scaled Triangle (k=2) -->
+                            <polygon points="80,40 200,100 120,200" fill="var(--accent-blue)" fill-opacity="0.2" stroke="var(--accent-blue)" stroke-width="2" />
+                            <text x="140" y="130" fill="var(--accent-blue)" font-size="14" font-weight="bold">Figura Semejante</text>
+                            <circle cx="80" cy="40" r="3" fill="var(--accent-blue)" />
+                            <circle cx="200" cy="100" r="3" fill="var(--accent-blue)" />
+                            <circle cx="120" cy="200" r="3" fill="var(--accent-blue)" />
+
+                            <!-- Rays -->
+                            <line x1="0" y1="0" x2="80" y2="40" stroke="var(--text-muted)" stroke-dasharray="4" />
+                            <line x1="0" y1="0" x2="200" y2="100" stroke="var(--text-muted)" stroke-dasharray="4" />
+                            <line x1="0" y1="0" x2="120" y2="200" stroke="var(--text-muted)" stroke-dasharray="4" />
+                        </svg>
                     </div>
                 </div>
             </section>
 
-            <!-- Diapositiva 6: Aplicación GeoGebra -->
+            <!-- Diapositiva 6: Construyendo una Homotecia Interactiva -->
             <section class="slide">
                 <div class="content-grid">
                     <div class="text-content">
                         <h2 class="slide-subtitle">Práctica</h2>
-                        <h1 class="slide-title">GeoGebra</h1>
+                        <h1 class="slide-title">Crea tu Homotecia</h1>
                         <p class="slide-description">
-                           Sigue estos pasos para crear tu propio simulador interactivo de homotecia.
+                           Podemos animar una homotecia paso a paso. Observa cómo cambia la figura al modificar la razón k.
                         </p>
                         <div class="step-container" style="max-height: 400px; overflow-y: auto; padding-right: 1rem;">
-                            <div class="step-card">
-                                <div class="step-icon">1</div>
-                                <div>Crea un <b>polígono</b> (tu figura original).</div>
-                            </div>
-                            <div class="step-card">
-                                <div class="step-icon">2</div>
-                                <div>Fija un <b>punto suelto</b> como "Centro de Homotecia".</div>
-                            </div>
-                            <div class="step-card">
-                                <div class="step-icon">3</div>
-                                <div>Agrega un <b>deslizador</b> llamado "Razón k".</div>
-                            </div>
-                            <div class="step-card">
-                                <div class="step-icon">4</div>
-                                <div>Aplica "Herramienta Homotecia" usando el deslizador.</div>
-                            </div>
+                            <button class="nav-button build-step-btn" data-step="1">1. Polígono Original</button>
+                            <button class="nav-button build-step-btn" data-step="2">2. Dibujar Centro O</button>
+                            <button class="nav-button build-step-btn" data-step="3">3. Trazar Rayos</button>
+                            <button class="nav-button build-step-btn" data-step="4" id="k-btn-directa">4. Homotecia Directa (k=2)</button>
+                            <button class="nav-button build-step-btn" data-step="5" id="k-btn-inversa">5. Homotecia Inversa (k=-1.5)</button>
                         </div>
                     </div>
-                    <div class="visual-container" style="background: linear-gradient(135deg, #202020, #101010); border: 4px solid #303030;">
-                        <div style="text-align: center; color: white;">
-                             <i class="ph ph-cursor-click" style="font-size: 4rem; color: var(--accent-blue);"></i>
-                             <h4 style="margin-top: 1rem; font-size: 1.5rem;">Laboratorio Virtual</h4>
-                             <p style="margin-top: 1rem; opacity: 0.7;">¡Mueve el centro y observa cómo se deforma la perspectiva!</p>
-                        </div>
+                    <div class="visual-container">
+                        <svg class="svg-viewport" id="anim-svg" viewBox="-200 -200 400 400">
+                            <!-- Grid -->
+                            <g id="anim-grid"></g>
+                            
+                            <!-- Groups for animations -->
+                            <g id="anim-layer-original" style="opacity: 0;">
+                                <polygon id="anim-poly-org" points="20,-20 60,-20 40,30" fill="gray" fill-opacity="0.3" stroke="gray" stroke-width="2" />
+                            </g>
+                            <g id="anim-layer-center" style="opacity: 0;">
+                                <circle cx="0" cy="0" r="5" fill="#ef4444" />
+                                <text x="-15" y="-10" fill="#ef4444" font-weight="bold">O</text>
+                            </g>
+                            <g id="anim-layer-rays" style="opacity: 0;">
+                                <line id="anim-ray-1" x1="0" y1="0" x2="20" y2="-20" stroke="var(--text-muted)" stroke-dasharray="4" />
+                                <line id="anim-ray-2" x1="0" y1="0" x2="60" y2="-20" stroke="var(--text-muted)" stroke-dasharray="4" />
+                                <line id="anim-ray-3" x1="0" y1="0" x2="40" y2="30" stroke="var(--text-muted)" stroke-dasharray="4" />
+                            </g>
+                            <g id="anim-layer-result" style="opacity: 0;">
+                                <polygon id="anim-poly-res" points="20,-20 60,-20 40,30" fill="var(--accent-blue)" fill-opacity="0.5" stroke="var(--accent-blue)" stroke-width="2" />
+                            </g>
+                        </svg>
+                        <div id="anim-k-display" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--panel-bg); padding: 10px 20px; border-radius: 20px; font-weight: bold; opacity: 0; border: 1px solid var(--border-color);">k = <span id="anim-k-val">1.0</span></div>
                     </div>
                 </div>
             </section>
